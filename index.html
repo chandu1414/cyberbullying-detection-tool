@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberbullying Detection and Escalation Tool</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">🛡️</div>
+      <div class="brand-text">
+        <h1>Cyberbullying Detection and Escalation Tool</h1>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="tab-chat">
+        <span>🧩</span> Extension Sandbox
+      </button>
+      <button class="nav-tab" data-tab="tab-history">
+        <span>📜</span> Flagged Log (Stack)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- TAB 2: EXTENSION SANDBOX -->
+    <section id="tab-chat" class="tab-content active">
+      <div class="sandbox-layout">
+
+        <!-- Left Panel: Mock Social Feed -->
+        <div class="social-feed-container">
+          <div class="feed-header">
+            <div class="feed-logo">👥</div>
+            <div>
+              <h3>SocialNetwork Feed</h3>
+              <span class="feed-subtitle">Public Comments Section</span>
+            </div>
+          </div>
+
+          <!-- Escalation Banner -->
+          <div id="escalation-banner" class="escalation-banner">
+            <div>
+              <strong>🚨 ESCALATION ALERT:</strong> <span id="escalation-banner-text">User has exceeded abusive message threshold!</span>
+            </div>
+            <button class="btn-secondary" style="padding: 0.25rem 0.6rem; font-size: 0.75rem; background: rgba(0,0,0,0.3);" onclick="switchTab('tab-history')">
+              View Audit Log
+            </button>
+          </div>
+
+          <!-- Feed Comments Stream -->
+          <div id="chat-messages" class="feed-comments-stream">
+            <!-- Dynamic comments will be inserted here as feed items -->
+          </div>
+
+          <!-- Comment Input Area -->
+          <div class="feed-input-area">
+            <div class="active-user-badge">
+              <span id="current-user-avatar" class="user-avatar avatar-vishal">V</span>
+              <span id="current-user-name" class="active-user-name">Vishal Rajput</span>
+            </div>
+            <div class="input-row">
+              <input type="text" id="chat-input" placeholder="Post a public comment (try words like 'stupid', 'hate', 'loser')..." autocomplete="off">
+              <button class="btn-primary" id="btn-send-message">
+                <span>Comment 💬</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Floating Browser Extension UI -->
+        <aside class="extension-mock-frame">
+          <div class="extension-header">
+            <div class="extension-brand">
+              <span class="ext-icon">🛡️</span>
+              <div>
+                <h4>CyberShield Ext</h4>
+                <span>Version 1.0.4 (Active)</span>
+              </div>
+            </div>
+            <!-- Extension Toggle (On/Off Switch) -->
+            <label class="switch-container">
+              <input type="checkbox" id="ext-toggle" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="extension-body">
+            
+            <!-- User Switcher -->
+            <div class="ext-section">
+              <div class="ext-section-title">👤 Active Profile</div>
+              <div class="user-selector">
+                <div class="user-option active" data-user="Vishal Rajput">
+                  <div class="user-avatar avatar-vishal">V</div>
+                  <div class="user-info">
+                    <h4>Vishal Rajput</h4>
+                    <span>User 1</span>
+                  </div>
+                </div>
+                <div class="user-option" data-user="Ishita">
+                  <div class="user-avatar avatar-ishita">I</div>
+                  <div class="user-info">
+                    <h4>Ishita</h4>
+                    <span>User 2</span>
+                  </div>
+                </div>
+                <div class="user-option" data-user="Alex (Guest)">
+                  <div class="user-avatar avatar-custom">A</div>
+                  <div class="user-info">
+                    <h4>Alex (Guest)</h4>
+                    <span>Guest</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Violation Meter widget -->
+              <div class="violation-tracker" style="margin-top: 0.75rem;">
+                <div class="tracker-row">
+                  <span>Abuse Violation Meter</span>
+                  <span id="tracker-count" style="font-weight: 700; color: var(--status-warning);">0 / 3</span>
+                </div>
+                <div class="tracker-bar-bg">
+                  <div id="tracker-bar-fill" class="tracker-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blocklist Set Manager -->
+            <div class="ext-section">
+              <div class="ext-section-title">🔍 Extension Dictionary (Set)</div>
+              <p class="ext-text-muted">Keywords stored in memory for instant $O(1)$ lookup matching.</p>
+              
+              <div class="add-word-row">
+                <input type="text" id="new-word-input" placeholder="Add custom trigger word..." autocomplete="off">
+                <button class="btn-secondary" id="btn-add-word" style="padding: 0.45rem 0.8rem;">Add</button>
+              </div>
+
+              <div class="blocklist-tags-container" id="blocklist-tags">
+                <!-- Word tags populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Quick Test Shortcuts -->
+            <div class="ext-section">
+              <div class="ext-section-title">⚡ Quick Tests</div>
+              <div class="quick-test-buttons">
+                <button class="btn-secondary" style="font-size: 0.75rem;" onclick="insertTestMessage('Hello! How are you doing today?')">
+                  🟢 Clean Comment
+                </button>
+                <button class="btn-secondary" style="font-size: 0.75rem;" onclick="insertTestMessage('You are so stupid and annoying!')">
+                  🔴 Abusive Comment
+                </button>
+              </div>
+            </div>
+
+            <!-- Real-Time Audit Log Mini Stack -->
+            <div class="ext-section">
+              <div class="ext-section-title">📚 Extension Block Log (LIFO)</div>
+              <p class="ext-text-muted">Most recent items caught by content-script filter:</p>
+              <div class="mini-stack-log" id="mini-stack-log">
+                <!-- Pushed items show here -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Extension Footer Controls -->
+          <div class="extension-footer">
+            <button class="btn-secondary" style="font-size: 0.75rem; flex: 1; justify-content: center;" onclick="clearChat()">
+              🗑️ Clear Feed
+            </button>
+            <button class="btn-secondary" style="font-size: 0.75rem; flex: 1; justify-content: center;" onclick="downloadChatLog('txt')">
+              📥 Export Logs
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: FLAGGED HISTORY & STACK AUDIT -->
+    <section id="tab-history" class="tab-content">
+      <div class="history-container">
+        
+        <!-- Summary Stats Grid -->
+        <div class="stats-overview">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(59, 130, 246, 0.2); color: #60a5fa;">📥</div>
+            <div>
+              <div id="stat-total-queue" class="stat-val">0</div>
+              <div class="stat-lbl">Total Enqueued (FIFO)</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(244, 63, 94, 0.2); color: #fb7185;">🚫</div>
+            <div>
+              <div id="stat-total-stack" class="stat-val">0</div>
+              <div class="stat-lbl">Flagged in Stack (LIFO)</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24;">⚡</div>
+            <div>
+              <div id="stat-escalations" class="stat-val">0</div>
+              <div class="stat-lbl">Escalation Incidents</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(168, 85, 247, 0.2); color: #c084fc;">📖</div>
+            <div>
+              <div id="stat-set-words" class="stat-val">28</div>
+              <div class="stat-lbl">Abuse Set Dictionary Words</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flagged Stack Audit Log Table -->
+        <div class="history-card">
+          <div class="table-header-row">
+            <div>
+              <h3 style="font-size: 1.2rem; font-weight: 700;">Abusive Message Stack Log (LIFO Order)</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Latest abusive messages pushed to top of Stack for swift moderation review.
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn-secondary" onclick="downloadChatLog('txt')">
+                <span>📄 Export TXT Log</span>
+              </button>
+              <button class="btn-secondary" onclick="downloadChatLog('json')">
+                <span>📊 Export JSON</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th># Stack Level</th>
+                  <th>Sender</th>
+                  <th>Flagged Message Content</th>
+                  <th>Detected Keywords (Set)</th>
+                  <th>Timestamp</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="stack-log-body">
+                <!-- Dynamic rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ESCALATION MODAL ALERT -->
+  <div id="escalation-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-icon">🚨</div>
+      <h3>Escalation Triggered!</h3>
+      <p id="modal-esc-desc">
+        User <strong>Vishal Rajput</strong> has repeatedly transmitted abusive content crossing the safety threshold (3 violations).
+      </p>
+      <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: var(--radius-md); font-family: var(--font-code); font-size: 0.82rem; margin-bottom: 1.5rem; text-align: left; color: #fca5a5;">
+        <div>Action Taken: Incident Logged in AbuseStack</div>
+        <div>Notification: Escalated to Platform Administrator</div>
+      </div>
+      <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="closeEscalationModal()">
+        Acknowledge & Dismiss Alert
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="dsa.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
